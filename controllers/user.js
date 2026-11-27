@@ -15,7 +15,7 @@ module.exports.signup = async (req, res) => {
       if (err) {
         return next(err);
       }
-      req.flash("success", "Welcome to Wanderlust");
+      req.flash("success", "Welcome to StayNest");
       res.redirect("/listings");
     });
   } catch (err) {
@@ -30,7 +30,7 @@ module.exports.renderLoginForm = (req, res) => {
 };
 
 module.exports.afterLogin = async (req, res) => {
-  req.flash("success", "Welcome back to Wanderlust");
+  req.flash("success", "Welcome back to StayNest");
   let redirectUrl = res.locals.redirectUrl || "/listings";
   // in case of we are logging in directly from login route
   // the res.locals.redirect will be empty so we are assiging default url
